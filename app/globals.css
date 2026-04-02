@@ -1,26 +1,284 @@
 @import "tailwindcss";
 
+/* Class-based dark mode so the theme toggle controls dark: styles */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html.light {
+  --background: #ffffff;
+  --foreground: #171717;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+@theme {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-white: #ffffff;
+  --color-black: #1c2434;
+  --color-black-2: #010101;
+  --color-body: #64748b;
+  --color-bodydark: #aeb7c0;
+  --color-bodydark1: #dee4ee;
+  --color-bodydark2: #8a99af;
+  --color-primary: #3c50e0;
+  --color-secondary: #80caee;
+  --color-stroke: #e2e8f0;
+  --color-gray: #eff4fb;
+  --color-graydark: #333a48;
+  --color-gray-2: #f7f9fc;
+  --color-gray-3: #fafafa;
+  --color-whiten: #f1f5f9;
+  --color-whiter: #f5f7fd;
+  --color-boxdark: #24303f;
+  --color-boxdark-2: #1a222c;
+  --color-strokedark: #2e3a47;
+  --color-form-strokedark: #3d4d60;
+  --color-form-input: #1d2a39;
+  --color-meta-1: #dc3545;
+  --color-meta-2: #eff2f7;
+  --color-meta-3: #10b981;
+  --color-meta-4: #313d4a;
+  --color-meta-5: #259ae6;
+  --color-meta-6: #ffba00;
+  --color-meta-7: #ff6766;
+  --color-meta-8: #f0950c;
+  --color-meta-9: #e5e7eb;
+  --color-success: #814d9e;
+  --color-danger: #d34053;
+  --color-warning: #ffa70b;
+
+  /* Font Families */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-family-satoshi: Satoshi, sans-serif;
+  --font-family-fira-sans: "Fira Sans", sans-serif;
+  --font-family-open-sans: "Open Sans", sans-serif;
+  --font-family-noto-sans: "Noto Sans", sans-serif;
+
+  /* Custom Spacing - Note: Tailwind v4 uses different naming */
+  --spacing-4\.5: 1.125rem;
+  --spacing-5\.5: 1.375rem;
+  --spacing-6\.5: 1.625rem;
+  --spacing-7\.5: 1.875rem;
+  --spacing-8\.5: 2.125rem;
+  --spacing-9\.5: 2.375rem;
+  --spacing-10\.5: 2.625rem;
+  --spacing-11: 2.75rem;
+  --spacing-11\.5: 2.875rem;
+  --spacing-12\.5: 3.125rem;
+  --spacing-13: 3.25rem;
+  --spacing-13\.5: 3.375rem;
+  --spacing-14: 3.5rem;
+  --spacing-14\.5: 3.625rem;
+  --spacing-15: 3.75rem;
+  --spacing-15\.5: 3.875rem;
+  --spacing-16: 4rem;
+  --spacing-16\.5: 4.125rem;
+  --spacing-17: 4.25rem;
+  --spacing-17\.5: 4.375rem;
+  --spacing-18: 4.5rem;
+  --spacing-18\.5: 4.625rem;
+  --spacing-19: 4.75rem;
+  --spacing-19\.5: 4.875rem;
+  --spacing-21: 5.25rem;
+  --spacing-21\.5: 5.375rem;
+  --spacing-22: 5.5rem;
+  --spacing-22\.5: 5.625rem;
+  --spacing-24\.5: 6.125rem;
+  --spacing-25: 6.25rem;
+  --spacing-25\.5: 6.375rem;
+  --spacing-26: 6.5rem;
+  --spacing-27: 6.75rem;
+  --spacing-27\.5: 6.875rem;
+  --spacing-29: 7.25rem;
+  --spacing-29\.5: 7.375rem;
+  --spacing-30: 7.5rem;
+  --spacing-31: 7.75rem;
+  --spacing-32\.5: 8.125rem;
+  --spacing-34: 8.5rem;
+  --spacing-34\.5: 8.625rem;
+  --spacing-35: 8.75rem;
+  --spacing-36\.5: 9.125rem;
+  --spacing-37\.5: 9.375rem;
+  --spacing-39: 9.75rem;
+  --spacing-39\.5: 9.875rem;
+  --spacing-40: 10rem;
+  --spacing-42\.5: 10.625rem;
+  --spacing-44: 11rem;
+  --spacing-45: 11.25rem;
+  --spacing-46: 11.5rem;
+  --spacing-47\.5: 11.875rem;
+  --spacing-49: 12.25rem;
+  --spacing-50: 12.5rem;
+  --spacing-52: 13rem;
+  --spacing-52\.5: 13.125rem;
+  --spacing-54: 13.5rem;
+  --spacing-54\.5: 13.625rem;
+  --spacing-55: 13.75rem;
+  --spacing-55\.5: 13.875rem;
+  --spacing-59: 14.75rem;
+  --spacing-60: 15rem;
+  --spacing-62\.5: 15.625rem;
+  --spacing-65: 16.25rem;
+  --spacing-67: 16.75rem;
+  --spacing-67\.5: 16.875rem;
+  --spacing-70: 17.5rem;
+  --spacing-72\.5: 18.125rem;
+  --spacing-73: 18.25rem;
+  --spacing-75: 18.75rem;
+  --spacing-90: 22.5rem;
+  --spacing-94: 23.5rem;
+  --spacing-95: 23.75rem;
+  --spacing-100: 25rem;
+  --spacing-115: 28.75rem;
+  --spacing-125: 31.25rem;
+  --spacing-132\.5: 33.125rem;
+  --spacing-150: 37.5rem;
+  --spacing-171\.5: 42.875rem;
+  --spacing-180: 45rem;
+  --spacing-187\.5: 46.875rem;
+  --spacing-203: 50.75rem;
+  --spacing-230: 57.5rem;
+  --spacing-242\.5: 60.625rem;
+
+  /* Breakpoints */
+  --breakpoint-2xsm: 375px;
+  --breakpoint-xsm: 425px;
+  --breakpoint-3xl: 2000px;
+
+  /* Font Sizes */
+  --font-size-title-xxl: 44px;
+  --font-size-title-xl: 36px;
+  --font-size-title-xl2: 33px;
+  --font-size-title-lg: 28px;
+  --font-size-title-md: 24px;
+  --font-size-title-md2: 26px;
+  --font-size-title-sm: 20px;
+  --font-size-title-xsm: 18px;
+
+  /* Line Heights */
+  --line-height-title-xxl: 55px;
+  --line-height-title-xl: 45px;
+  --line-height-title-xl2: 45px;
+  --line-height-title-lg: 35px;
+  --line-height-title-md: 30px;
+  --line-height-title-md2: 30px;
+  --line-height-title-sm: 26px;
+  --line-height-title-xsm: 24px;
+
+  /* Z-Index */
+  --z-index-1: 1;
+  --z-index-9: 9;
+  --z-index-99: 99;
+  --z-index-999: 999;
+  --z-index-9999: 9999;
+  --z-index-99999: 99999;
+  --z-index-999999: 999999;
+
+  /* Opacity */
+  --opacity-65: 0.65;
+
+  /* Border Width */
+  --border-width-6: 6px;
+
+  /* Box Shadows */
+  --shadow-default: 0px 8px 13px -3px rgba(0, 0, 0, 0.07);
+  --shadow-card: 0px 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-card-2: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-switcher: 0px 2px 4px rgba(0, 0, 0, 0.2), inset 0px 2px 2px #ffffff, inset 0px -1px 1px rgba(0, 0, 0, 0.1);
+  --shadow-switch-1: 0px 0px 5px rgba(0, 0, 0, 0.15);
+  --shadow-1: 0px 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-2: 0px 1px 4px rgba(0, 0, 0, 0.12);
+  --shadow-3: 0px 1px 5px rgba(0, 0, 0, 0.14);
+  --shadow-4: 0px 4px 10px rgba(0, 0, 0, 0.12);
+  --shadow-5: 0px 1px 1px rgba(0, 0, 0, 0.15);
+  --shadow-6: 0px 3px 15px rgba(0, 0, 0, 0.1);
+  --shadow-7: -5px 0 0 #313d4a, 5px 0 0 #313d4a;
+  --shadow-8: 1px 0 0 #313d4a, -1px 0 0 #313d4a, 0 1px 0 #313d4a, 0 -1px 0 #313d4a, 0 3px 13px rgb(0 0 0 / 8%);
+
+  /* Drop Shadows */
+  --drop-shadow-1: 0px 1px 0px #e2e8f0;
+  --drop-shadow-2: 0px 1px 4px rgba(0, 0, 0, 0.12);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-funky {
+  font-family: var(--font-fredoka), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.font-baloo-bhai-2 {
+  font-family: var(--font-baloo-bhai-2), sans-serif;
+}
+
+.text-fresh-red {
+  color: #ff0000;
+}
+
+.text-fresh-green {
+  color: #007e28;
+}
+
+html {
+  transition: background-color 0.3s ease;
+  scroll-behavior: smooth;
+}
+
+/* Light mode - explicit and high specificity */
+html:not(.dark) body,
+html.light body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Dark mode */
+html.dark body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.btn-gradient-primary {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+}
+
+.btn-gradient-primary:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+/* Custom Animations */
+@keyframes rotating {
+  0%, 100% {
+    transform: rotate(360deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 25s linear infinite;
 }
